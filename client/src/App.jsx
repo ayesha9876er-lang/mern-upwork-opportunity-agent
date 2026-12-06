@@ -74,7 +74,7 @@ const [newJob, setNewJob] = useState({
   // Load jobs from MongoDB
   const loadJobs = async (currentToken = token) => {
     try {
-      const response = await axios.get(`${API}/jobs`, {
+     const response = await axios.get(`${API}/api/jobs`, {
         headers: {
           Authorization: `Bearer ${currentToken}`,
         },
