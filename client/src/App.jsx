@@ -44,15 +44,15 @@ function App() {
   const [showJobForm, setShowJobForm] = useState(false);
   const [jobPasteText, setJobPasteText] = useState("");
 
-const [newJob, setNewJob] = useState({
-  title: "",
-  description: "",
-  clientName: "",
-  budget: 0,
-  jobType: "Fixed",
-  skills: "",
-  sourceUrl: "",
-});
+  const [newJob, setNewJob] = useState({
+    title: "",
+    description: "",
+    clientName: "",
+    budget: 0,
+    jobType: "Fixed",
+    skills: "",
+    sourceUrl: "",
+  });
   const [proposals, setProposals] = useState({});
 
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
@@ -74,7 +74,7 @@ const [newJob, setNewJob] = useState({
   // Load jobs from MongoDB
   const loadJobs = async (currentToken = token) => {
     try {
-     const response = await axios.get(`${API}/api/jobs`, {
+      const response = await axios.get(`${API}/jobs`, {
         headers: {
           Authorization: `Bearer ${currentToken}`,
         },
@@ -200,8 +200,8 @@ const [newJob, setNewJob] = useState({
 
     try {
       const endpoint = isRegister
-        ? "/api/auth/register"
-        : "/api/auth/login";
+        ? "/auth/register"
+        : "/auth/login";
 
       const body = isRegister
         ? { name, email, password }
@@ -230,209 +230,208 @@ const [newJob, setNewJob] = useState({
       setLoading(false);
     }
   };
+
   // Parse pasted Upwork job details
-const handleParseJob = () => {
-  const text = jobPasteText.trim();
+  const handleParseJob = () => {
+    const text = jobPasteText.trim();
 
-  if (!text) {
-    setError("Please paste a job description first.");
-    return;
-  }
+    if (!text) {
+      setError("Please paste a job description first.");
+      return;
+    }
 
-  const lines = text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
+    const lines = text
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
 
-  const title =
-    lines.find((line) =>
-      /power bi|excel|data analyst|tableau|sql/i.test(line)
-    ) || lines[0];
+    const title =
+      lines.find((line) =>
+        /power bi|excel|data analyst|tableau|sql/i.test(line)
+      ) || lines[0];
 
-  const urlMatch = text.match(/https?:\/\/[^\s]+/i);
-  const clientMatch = text.match(/Client(?: Name)?\s*:\s*(.+)/i);
-const clientName = clientMatch ? clientMatch[1].trim() : "Unknown";
+    const urlMatch = text.match(/https?:\/\/[^\s]+/i);
+    const clientMatch = text.match(/Client(?: Name)?\s*:\s*(.+)/i);
+    const clientName = clientMatch ? clientMatch[1].trim() : "Unknown";
 
-  // Detect budget amount
-  const budgetMatch = text.match(
-    /\$\s?([\d,]+(?:\.\d{1,2})?)/i
-  );
+    // Detect budget amount
+    const budgetMatch = text.match(
+      /\$\s?([\d,]+(?:\.\d{1,2})?)/i
+    );
 
-  // Detect job type
-  const jobType = /\bhourly\b/i.test(text)
-    ? "Hourly"
-    : "Fixed";
+    // Detect job type
+    const jobType = /\bhourly\b/i.test(text)
+      ? "Hourly"
+      : "Fixed";
 
-  const skillOptions = [
-    "Power BI",
-    "Microsoft Excel",
-    "Excel",
-    "SQL",
-    "Tableau",
-    "Alteryx",
-    "Microsoft Fabric",
-    "Smartsheet",
-    "Power Query",
-    "Data Analysis",
-    "Data Analytics",
-    "Data Visualization",
-    "Data Modeling",
-    "Business Intelligence",
-  ];
+    const skillOptions = [
+      "Power BI",
+      "Microsoft Excel",
+      "Excel",
+      "SQL",
+      "Tableau",
+      "Alteryx",
+      "Microsoft Fabric",
+      "Smartsheet",
+      "Power Query",
+      "Data Analysis",
+      "Data Analytics",
+      "Data Visualization",
+      "Data Modeling",
+      "Business Intelligence",
+    ];
 
-  const foundSkills = skillOptions.filter((skill) =>
-    text.toLowerCase().includes(skill.toLowerCase())
-  );
+    const foundSkills = skillOptions.filter((skill) =>
+      text.toLowerCase().includes(skill.toLowerCase())
+    );
 
-  setNewJob((previous) => ({
-    ...previous,
-    title,
-    clientName,
-    description: text,
-    budget: budgetMatch
-      ? Number(budgetMatch[1].replace(/,/g, ""))
-      : 0,
-    jobType: jobType,
-    skills: foundSkills.join(", "),
-    sourceUrl: urlMatch ? urlMatch[0] : "",
-  }));
+    setNewJob((previous) => ({
+      ...previous,
+      title,
+      clientName,
+      description: text,
+      budget: budgetMatch
+        ? Number(budgetMatch[1].replace(/,/g, ""))
+        : 0,
+      jobType: jobType,
+      skills: foundSkills.join(", "),
+      sourceUrl: urlMatch ? urlMatch[0] : "",
+    }));
 
-  setShowJobForm(true);
-  setError("");
-  setMessage("Job details extracted. Please review them before adding.");
-};
+    setShowJobForm(true);
+    setError("");
+    setMessage("Job details extracted. Please review them before adding.");
+  };
 
   // Add new job
-const handleAddJob = async (event) => {
-  event.preventDefault();
+  const handleAddJob = async (event) => {
+    event.preventDefault();
 
-  try {
-    setLoading(true);
-    setError("");
-    setMessage("");
+    try {
+      setLoading(true);
+      setError("");
+      setMessage("");
 
-    const jobData = {
-      ...newJob,
-      budget: Number(newJob.budget),
-      skills: newJob.skills
-        .split(",")
-        .map((skill) => skill.trim())
-        .filter(Boolean),
-      source: "Manual",
-    };
+      const jobData = {
+        ...newJob,
+        budget: Number(newJob.budget),
+        skills: newJob.skills
+          .split(",")
+          .map((skill) => skill.trim())
+          .filter(Boolean),
+        source: "Manual",
+      };
 
-    const response = await axios.post(
-      `${API}/jobs`,
-      jobData,
-      authHeaders
-    );
+      await axios.post(
+        `${API}/jobs`,
+        jobData,
+        authHeaders
+      );
 
-    setMessage("Job added successfully!");
+      setMessage("Job added successfully!");
 
-    setNewJob({
-      title: "",
-      description: "",
-      clientName: "",
-      budget: 0,
-      jobType: "Fixed",
-      skills: "",
-      sourceUrl: "",
-    });
+      setNewJob({
+        title: "",
+        description: "",
+        clientName: "",
+        budget: 0,
+        jobType: "Fixed",
+        skills: "",
+        sourceUrl: "",
+      });
 
-    setShowJobForm(false);
-    await loadJobs(token);
+      setShowJobForm(false);
+      await loadJobs(token);
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Could not add job."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  } catch (err) {
-    setError(
-      err.response?.data?.message || "Could not add job."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+  // Match jobs
+  const handleMatchJobs = async () => {
+    try {
+      setLoading(true);
+      setMessage("");
+      setError("");
 
- // Match jobs
-const handleMatchJobs = async () => {
-  try {
-    setLoading(true);
-    setMessage("");
-    setError("");
+      const response = await axios.get(
+        `${API}/jobs/match`,
+        authHeaders
+      );
 
-    const response = await axios.get(
-      `${API}/jobs/match`,
-      authHeaders
-    );
+      await loadJobs(token);
 
-    await loadJobs(token);
+      setMessage(
+        `Job matching completed! ${response.data.totalJobs} jobs checked.`
+      );
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Could not match jobs."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    setMessage(
-      `Job matching completed! ${response.data.totalJobs} jobs checked.`
-    );
-  } catch (err) {
-    setError(
-      err.response?.data?.message || "Could not match jobs."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+  // Update job status
+  const handleUpdateJobStatus = async (jobId, status) => {
+    try {
+      setUpdatingStatusId(jobId);
+      setError("");
+      setMessage("");
 
-// Update job status
-const handleUpdateJobStatus = async (jobId, status) => {
-  try {
-    setUpdatingStatusId(jobId);
-    setError("");
-    setMessage("");
+      const response = await axios.put(
+        `${API}/jobs/${jobId}/status`,
+        { status },
+        authHeaders
+      );
 
-    const response = await axios.put(
-      `${API}/jobs/${jobId}/status`,
-      { status },
-      authHeaders
-    );
+      setJobs((previousJobs) =>
+        previousJobs.map((job) =>
+          job._id === jobId ? response.data.job : job
+        )
+      );
 
-    setJobs((previousJobs) =>
-      previousJobs.map((job) =>
-        job._id === jobId ? response.data.job : job
-      )
-    );
+      setMessage("Job status updated successfully!");
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Could not update job status."
+      );
+    } finally {
+      setUpdatingStatusId("");
+    }
+  };
 
-    setMessage("Job status updated successfully!");
-  } catch (err) {
-    setError(
-      err.response?.data?.message ||
-      "Could not update job status."
-    );
-  } finally {
-    setUpdatingStatusId("");
-  }
-};
+  // Save edited proposal
+  const handleSaveProposal = async (jobId, proposalDraft) => {
+    try {
+      setLoading(true);
+      setError("");
+      setMessage("");
 
+      const response = await axios.put(
+        `${API}/jobs/${jobId}/proposal`,
+        { proposalDraft },
+        authHeaders
+      );
 
-// Save edited proposal
-const handleSaveProposal = async (jobId, proposalDraft) => {
-  try {
-    setLoading(true);
-    setError("");
-    setMessage("");
+      await loadJobs(token);
+      setMessage(response.data.message);
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Could not save proposal."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    const response = await axios.put(
-      `${API}/jobs/${jobId}/proposal`,
-      { proposalDraft },
-      authHeaders
-    );
-
-    await loadJobs(token);
-    setMessage(response.data.message);
-  } catch (err) {
-    setError(
-      err.response?.data?.message || "Could not save proposal."
-    );
-  } finally {
-    setLoading(false);
-  }
-}; 
-
-const handleGenerateProposal = async (jobId) => {
+  const handleGenerateProposal = async (jobId) => {
     setError("");
     setMessage("");
     setLoading(true);
@@ -509,25 +508,25 @@ const handleGenerateProposal = async (jobId) => {
             />
           </label>
 
-         <label>
-  Password
-  <div className="password-field">
-    <input
-      type={showPassword ? "text" : "password"}
-      value={password}
-      onChange={(e) => setPassword(e.target.value)}
-      placeholder="Enter your password"
-      required
-    />
+          <label>
+            Password
+            <div className="password-field">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                required
+              />
 
-    <button
-      type="button"
-      onClick={() => setShowPassword(!showPassword)}
-    >
-      {showPassword ? "Hide" : "Show"}
-    </button>
-  </div>
-</label>
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+          </label>
 
           {error && <p className="error">{error}</p>}
           {message && <p className="success">{message}</p>}
@@ -588,119 +587,118 @@ const handleGenerateProposal = async (jobId) => {
           Refresh Jobs
         </button>
         <button onClick={handleMatchJobs} disabled={loading}>
-  {loading ? "Matching..." : "Match Jobs"}
-</button>
+          {loading ? "Matching..." : "Match Jobs"}
+        </button>
 
-<button
-  className="primary-button"
-  onClick={() => setShowJobForm(!showJobForm)}
->
-  {showJobForm ? "Cancel" : "+ Add New Job"}
-</button>
+        <button
+          className="primary-button"
+          onClick={() => setShowJobForm(!showJobForm)}
+        >
+          {showJobForm ? "Cancel" : "+ Add New Job"}
+        </button>
 
-{showJobForm && (
-  <section className="job-card">
-    <h2>Add New Job</h2>
+        {showJobForm && (
+          <section className="job-card">
+            <h2>Add New Job</h2>
 
-    <form onSubmit={handleAddJob}>
-      <h3>Import Job from Upwork</h3>
+            <form onSubmit={handleAddJob}>
+              <h3>Import Job from Upwork</h3>
 
-<label>Paste Full Job Details</label>
-<textarea
-  rows={8}
-  value={jobPasteText}
-  onChange={(e) => setJobPasteText(e.target.value)}
-  placeholder="Paste the complete Upwork job title, description, budget, skills and link here..."
-/>
+              <label>Paste Full Job Details</label>
+              <textarea
+                rows={8}
+                value={jobPasteText}
+                onChange={(e) => setJobPasteText(e.target.value)}
+                placeholder="Paste the complete Upwork job title, description, budget, skills and link here..."
+              />
 
-<button
-  type="button"
-  className="secondary-button"
-  onClick={handleParseJob}
->
-  Extract Job Details
-</button>
-      <label>Job Title</label>
-      <input
-        required
-        value={newJob.title}
-        onChange={(e) =>
-          setNewJob({ ...newJob, title: e.target.value })
-        }
-        placeholder="Enter job title"
-      />
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={handleParseJob}
+              >
+                Extract Job Details
+              </button>
+              <label>Job Title</label>
+              <input
+                required
+                value={newJob.title}
+                onChange={(e) =>
+                  setNewJob({ ...newJob, title: e.target.value })
+                }
+                placeholder="Enter job title"
+              />
 
-      <label>Job Description</label>
-      <textarea
-        required
-        rows={5}
-        value={newJob.description}
-        onChange={(e) =>
-          setNewJob({ ...newJob, description: e.target.value })
-        }
-        placeholder="Paste job description"
-      />
+              <label>Job Description</label>
+              <textarea
+                required
+                rows={5}
+                value={newJob.description}
+                onChange={(e) =>
+                  setNewJob({ ...newJob, description: e.target.value })
+                }
+                placeholder="Paste job description"
+              />
 
-      <label>Client Name</label>
-      <input
-        value={newJob.clientName}
-        onChange={(e) =>
-          setNewJob({ ...newJob, clientName: e.target.value })
-        }
-        placeholder="Enter client name"
-      />
+              <label>Client Name</label>
+              <input
+                value={newJob.clientName}
+                onChange={(e) =>
+                  setNewJob({ ...newJob, clientName: e.target.value })
+                }
+                placeholder="Enter client name"
+              />
 
-      <label>Fixed Budget (USD)</label>
-      <input
-        type="number"
-        min="0"
-        value={newJob.budget}
-        onChange={(e) =>
-          setNewJob({ ...newJob, budget: e.target.value })
-        }
-      />
+              <label>Fixed Budget (USD)</label>
+              <input
+                type="number"
+                min="0"
+                value={newJob.budget}
+                onChange={(e) =>
+                  setNewJob({ ...newJob, budget: e.target.value })
+                }
+              />
 
-      <label>Job Type</label>
-      <select
-        value={newJob.jobType}
-        onChange={(e) =>
-          setNewJob({ ...newJob, jobType: e.target.value })
-        }
-      >
-        <option value="Fixed">Fixed</option>
-        <option value="Hourly">Hourly</option>
-      </select>
+              <label>Job Type</label>
+              <select
+                value={newJob.jobType}
+                onChange={(e) =>
+                  setNewJob({ ...newJob, jobType: e.target.value })
+                }
+              >
+                <option value="Fixed">Fixed</option>
+                <option value="Hourly">Hourly</option>
+              </select>
 
-      <label>Skills (comma separated)</label>
-      <input
-        value={newJob.skills}
-        onChange={(e) =>
-          setNewJob({ ...newJob, skills: e.target.value })
-        }
-        placeholder="Power BI, SQL, Excel"
-      />
+              <label>Skills (comma separated)</label>
+              <input
+                value={newJob.skills}
+                onChange={(e) =>
+                  setNewJob({ ...newJob, skills: e.target.value })
+                }
+                placeholder="Power BI, SQL, Excel"
+              />
 
-      <label>Upwork Job Link</label>
-      <input
-        type="url"
-        value={newJob.sourceUrl}
-        onChange={(e) =>
-          setNewJob({ ...newJob, sourceUrl: e.target.value })
-        }
-        placeholder="https://www.upwork.com/jobs/..."
-      />
+              <label>Upwork Job Link</label>
+              <input
+                type="url"
+                value={newJob.sourceUrl}
+                onChange={(e) =>
+                  setNewJob({ ...newJob, sourceUrl: e.target.value })
+                }
+                placeholder="https://www.upwork.com/jobs/..."
+              />
 
-      <button
-        type="submit"
-        className="primary-button"
-        disabled={loading}
-      >
-        {loading ? "Adding..." : "Add Job"}
-      </button>
-    </form>
-  </section>
-)}
-
+              <button
+                type="submit"
+                className="primary-button"
+                disabled={loading}
+              >
+                {loading ? "Adding..." : "Add Job"}
+              </button>
+            </form>
+          </section>
+        )}
       </section>
 
       {error && <p className="notice error">{error}</p>}
@@ -926,31 +924,29 @@ const handleGenerateProposal = async (jobId) => {
                 <article className="job-card" key={job._id}>
                   <div className="job-card-top">
                     <div>
-                      
-<div className="job-status-control">
-  <label htmlFor={`status-${job._id}`}>
-    Job Status
-  </label>
+                      <div className="job-status-control">
+                        <label htmlFor={`status-${job._id}`}>
+                          Job Status
+                        </label>
 
-  <select
-    id={`status-${job._id}`}
-    value={job.status || "New"}
-    disabled={updatingStatusId === job._id}
-    onChange={(e) =>
-      handleUpdateJobStatus(job._id, e.target.value)
-    }
-  >
-    <option value="New">New</option>
-    <option value="Matched">Matched</option>
-    <option value="Rejected">Rejected</option>
-    <option value="Applied">Applied</option>
-  </select>
+                        <select
+                          id={`status-${job._id}`}
+                          value={job.status || "New"}
+                          disabled={updatingStatusId === job._id}
+                          onChange={(e) =>
+                            handleUpdateJobStatus(job._id, e.target.value)
+                          }
+                        >
+                          <option value="New">New</option>
+                          <option value="Matched">Matched</option>
+                          <option value="Rejected">Rejected</option>
+                          <option value="Applied">Applied</option>
+                        </select>
 
-  {updatingStatusId === job._id && (
-    <small>Updating...</small>
-  )}
-</div>
-
+                        {updatingStatusId === job._id && (
+                          <small>Updating...</small>
+                        )}
+                      </div>
 
                       <h3>{job.title}</h3>
 
@@ -1015,12 +1011,12 @@ const handleGenerateProposal = async (jobId) => {
                         before submitting it yourself on Upwork.
                       </p>
                       <button
-  className="primary-button"
-  onClick={() => handleSaveProposal(job._id, proposalText)}
-  disabled={loading}
->
-  {loading ? "Saving..." : "Save Proposal"}
-</button>
+                        className="primary-button"
+                        onClick={() => handleSaveProposal(job._id, proposalText)}
+                        disabled={loading}
+                      >
+                        {loading ? "Saving..." : "Save Proposal"}
+                      </button>
                     </div>
                   )}
 
