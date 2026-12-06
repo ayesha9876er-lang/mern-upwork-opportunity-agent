@@ -200,8 +200,8 @@ const [newJob, setNewJob] = useState({
 
     try {
       const endpoint = isRegister
-        ? "/auth/register"
-        : "/auth/login";
+        ? "/api/auth/register"
+        : "/api/auth/login";
 
       const body = isRegister
         ? { name, email, password }
