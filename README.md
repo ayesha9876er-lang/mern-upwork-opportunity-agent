@@ -12,6 +12,8 @@ A MERN stack web application that helps freelancers match Upwork job opportuniti
 - Automated Gmail notifications via Nodemailer with duplicate alert prevention
 - Template-based proposal generation, editing, and saving
 - Job status tracking (New, Matched, Rejected, Applied)
+## Demo Video
+[Watch Upwork Opportunity Agent Demo on YouTube]
 
 ## Tech Stack
 - Frontend: React (Vite), Axios
