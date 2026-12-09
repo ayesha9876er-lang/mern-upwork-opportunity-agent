@@ -13,7 +13,7 @@ A MERN stack web application that helps freelancers match Upwork job opportuniti
 - Template-based proposal generation, editing, and saving
 - Job status tracking (New, Matched, Rejected, Applied)
 ## Demo Video
-[Watch Upwork Opportunity Agent Demo on YouTube]
+[Watch Upwork Opportunity Agent Demo on YouTube]https://youtube.com/shorts/mbpGsU1wlZ0?feature=share
 
 ## Tech Stack
 - Frontend: React (Vite), Axios
