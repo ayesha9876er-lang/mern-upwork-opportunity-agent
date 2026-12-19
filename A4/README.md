@@ -1,7 +1,16 @@
-﻿# Assignment 4: Freelancing Profile and Proposals
+﻿# Assignment 4: Freelancing Profiles and Proposals
+**Student:** Ayesha Siddiqa (AUIC Islamabad)
 
-## Freelancing Profiles
-- PeoplePerHour: (link coming soon)
-- Freelancer.com: (link coming soon)
-- Upwork: (link coming soon)
-- Truelancer: (link coming soon)
+## Freelancing Profile Links
+- **PeoplePerHour:** (https://www.peopleperhour.com/freelancer/ayesha-react-native-and-expo-mobile-app-zvaqwmmn)
+- **Freelancer.com:** (https://www.freelancer.com/u/ayeshasiddiqa98)
+- **Upwork:** (
+https://www.upwork.com/freelancers/~01f2e96ebc1bb58e87
+)
+- **Truelancer:** (https://www.truelancer.com/freelancer/ayesha013
+)
+
+## Contents
+- Profile & Portfolio Screenshots
+- 20 Submitted Proposal Screenshots
+- `Send_Log.md` (Full record of 20 proposals)
