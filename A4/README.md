@@ -14,3 +14,6 @@ https://www.upwork.com/freelancers/~01f2e96ebc1bb58e87
 - Profile & Portfolio Screenshots
 - 20 Submitted Proposal Screenshots
 - `Send_Log.md` (Full record of 20 proposals)
+
+## Client Permission
+Written permission from the client has been added in `../permission/client_permission.jpeg`.
