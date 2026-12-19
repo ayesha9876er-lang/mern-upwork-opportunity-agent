@@ -16,3 +16,4 @@
 | 12 | 2026-12-19 | Truelancer | AI Developer for Agent Orchestrator Dashboard | [Job Link](https://www.truelancer.com/freelance-project/ai-developer-for-agent-orchestrator-dashboard-663625) | Sent | `screenshots/proposals/proposal_12.png` |
 | 13 | 2026-12-19 | Truelancer | PASTE_PROJECT_TITLE_HERE | [Job Link](PASTE_URL_13) | Sent | `screenshots/proposals/proposal_13.png` |
 | 14 | 2026-12-19 | Truelancer | PASTE_PROJECT_TITLE_HERE | [Job Link](PASTE_URL_14) | Sent | `screenshots/proposals/proposal_14.png` |
+| 15 | 2026-12-19 | Truelancer | PASTE_PROJECT_TITLE_HERE | [Job Link](PASTE_URL_15) | Sent | `screenshots/proposals/proposal_15.png` |
