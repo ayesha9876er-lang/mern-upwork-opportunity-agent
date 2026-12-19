@@ -9,7 +9,7 @@
 | 5 | 2026-12-19 | Freelancer | Build Women’s Safety Platform | [Job Link](PASTE_URL_05) | Sent | \ 
 | 7 | 2026-12-19 | Freelancer | Connect MCP to Ecommerce Website | [Job Link](PASTE_URL_07) | Sent | `screenshots/proposals/proposal_07.png`  |
 | 8 | 2026-12-19 | Freelancer | Launch Firebase Freelance Marketplace | [Job Link](PASTE_URL_08) | Sent | `screenshots/proposals/proposal_08.png`  |
-| 7 | 2026-12-19 | | | | Pending | `screenshots/proposals/proposal_07.png` |
+| 9 | 2026-12-19 | Truelancer | Secure Banking Platform Development with Node.js & PostgreSQL | [Job Link](PASTE_URL_09) | Sent | `screenshots/proposals/proposal_09.png`  |
 | 8 | 2026-12-19 | | | | Pending | `screenshots/proposals/proposal_08.png` |
 | 9 | 2026-12-19 | | | | Pending | `screenshots/proposals/proposal_09.png` |
 | 10 | 2026-12-19 | | | | Pending | `screenshots/proposals/proposal_10.png` |
