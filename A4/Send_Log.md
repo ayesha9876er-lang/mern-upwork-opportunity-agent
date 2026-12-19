@@ -11,3 +11,4 @@
 | 8 | 2026-12-19 | Freelancer | Launch Firebase Freelance Marketplace | [Job Link](PASTE_URL_08) | Sent | `screenshots/proposals/proposal_08.png`  |
 | 9 | 2026-12-19 | Truelancer | Secure Banking Platform Development with Node.js & PostgreSQL | [Job Link](PASTE_URL_09) | Sent | `screenshots/proposals/proposal_09.png`  |
 |  10 | 2026-12-19 | Truelancer | Senior Full Stack Developer for Social & News Media Apps | [Job Link](https://www.truelancer.com/freelance-project/senior-full-stack-developer-for-social-news-media-apps-668100) | Sent | `screenshots/proposals/proposal_10.png` |
+| 11 | 2026-12-19 | Truelancer | Frontend Developer for Clinical Screening React App | [Job Link](https://www.truelancer.com/freelance-project/frontend-developer-for-clinical-screening-react-app-666112) | Sent | `screenshots/proposals/proposal_11.png` |
