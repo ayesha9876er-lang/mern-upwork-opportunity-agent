@@ -14,3 +14,4 @@
 | 10 | 2026-12-19 | Truelancer | Full Stack Next.js & React Native Developer for EdTech App | [Job Link](https://www.truelancer.com/freelance-project/full-stack-nextjs-react-native-developer-for-edtech-app-69661) | Sent | `screenshots/proposals/proposal_12.png` |
 | 11 | 2026-12-19 | Truelancer | React Developer Needed For Project Dashboard | [Job Link](https://www.truelancer.com/freelance-project/react-developer-needed-for-project-dashboard-664275) | Sent | `screenshots/proposals/proposal_11.png` |
 | 12 | 2026-12-19 | Truelancer | AI Developer for Agent Orchestrator Dashboard | [Job Link](https://www.truelancer.com/freelance-project/ai-developer-for-agent-orchestrator-dashboard-663625) | Sent | `screenshots/proposals/proposal_12.png` |
+| 13 | 2026-12-19 | Truelancer | PASTE_PROJECT_TITLE_HERE | [Job Link](PASTE_URL_13) | Sent | `screenshots/proposals/proposal_13.png` |
